@@ -60,23 +60,19 @@ export default async function Inicio() {
 
       {/* Portada */}
       <section className="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" className="sr-only">{sitio.nombre_comercial} · {sitio.especialidad} en Ambato</h1>
+        <div className="hero__copy">
+          <h1 id="hero-title" className="hero__eyebrow">{sitio.nombre_comercial}</h1>
+          <p className="hero__claim">{sitio.hero_titulo}</p>
+          {sitio.hero_subtitulo && <p className="hero__sub">{sitio.hero_subtitulo}</p>}
+          <div className="hero__ctas">
+            <Cta href="/agendar" variante="acento"><span>{t["inicio.boton_agendar"]}</span></Cta>
+            <a className="hero__link" href={wa} target="_blank" rel="noopener noreferrer">{t["inicio.boton_whatsapp"]} <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
         <figure className="hero__figure">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={sitio.hero_imagen_url ?? "/img/doctora-bata.webp"} alt={`${sitio.nombre_comercial} en su consultorio`} width={1440} height={810} fetchPriority="high" />
         </figure>
-        <div className="hero__copy">
-          <div className="hero__intro">
-            <p className="hero__claim">{sitio.hero_titulo}</p>
-          </div>
-          <div className="hero__action">
-            <p className="t-body hero__sub">{sitio.hero_subtitulo}</p>
-            <div className="hero__ctas">
-              <Cta href="/agendar" variante="acento"><span>{t["inicio.boton_agendar"]}</span><span aria-hidden="true">→</span></Cta>
-              <Cta href={wa} variante="contorno" externo><span>{t["inicio.boton_whatsapp"]}</span></Cta>
-            </div>
-          </div>
-        </div>
       </section>
 
       <section className="statement" aria-label="Filosofía de atención">

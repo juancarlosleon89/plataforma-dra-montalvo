@@ -15,7 +15,7 @@ const svc = (slug, categoria_id, nombre, duracion_minutos, destacado, orden, ima
   indicaciones: "Según valoración.", imagen_url, duracion_minutos, precio: null, mostrar_precio: false, reservable: true, destacado, activo: true, orden,
 });
 const db = {
-  configuracion_sitio: [{ id: 1, nombre_comercial: "Dra. Monserrath Montalvo", especialidad: "Prótesis & Rehabilitación Oral", logotipo_url: null, color_acento: "#1d5c66",
+  configuracion_sitio: [{ id: 1, nombre_comercial: "Dra. Monserrath Montalvo", especialidad: "Prótesis & Rehabilitación Oral", logotipo_url: null, color_acento: "#0071e3",
     telefono: null, email: null, whatsapp_url: "https://wa.me/message/R7ZAG666US2AF1", whatsapp_numero: null, mensaje_whatsapp: "Hola",
     direccion: "Edificio Movilab 2, calles Quito y Cuenca", referencias: "Edificio de fachada de vidrio.", ciudad: "Ambato, Ecuador",
     maps_query: "Movilab 2, Quito y Cuenca, Ambato", redes: { instagram: "https://www.instagram.com/dra.monsemontalvo/" },
