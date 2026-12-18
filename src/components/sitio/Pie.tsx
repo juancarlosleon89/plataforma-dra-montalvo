@@ -1,8 +1,10 @@
-import { Logo, NavLink, IconoWhatsapp } from "@/components/ui";
+import { Logo, NavLink } from "@/components/ui";
+import { WhatsappFlotante } from "@/components/sitio/WhatsappFlotante";
 import type { ConfiguracionSitio } from "@/lib/tipos";
 import { enlaceWhatsapp } from "@/lib/formato";
 import type { Textos } from "@/lib/textos";
 
+/** Pie de página. El panel administrativo no se enlaza aquí: se entra directamente por /admin. */
 export function Pie({ sitio, tx: t }: { sitio: ConfiguracionSitio; tx: Textos }) {
   const wa = enlaceWhatsapp(sitio);
   const apellido = sitio.nombre_comercial.replace(/^Dra\.\s*/, "");
@@ -26,10 +28,9 @@ export function Pie({ sitio, tx: t }: { sitio: ConfiguracionSitio; tx: Textos })
         </div>
         <div className="footer__bottom t-caption">
           <span>© {new Date().getFullYear()} {sitio.nombre_comercial}</span>
-          <NavLink href="/admin">{t["pie.administracion"]}</NavLink>
         </div>
       </footer>
-      <a className="wa-float" href={wa} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><IconoWhatsapp /></a>
+      <WhatsappFlotante href={wa} />
     </>
   );
 }

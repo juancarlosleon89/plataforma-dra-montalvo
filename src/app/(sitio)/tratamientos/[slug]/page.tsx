@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Cta, NavLink, Rotulo, SpecTable, Tag } from "@/components/ui";
+import { Cta, Foto, NavLink, Rotulo, SpecTable, Tag } from "@/components/ui";
+import { SinImagen } from "@/components/sitio/TarjetaServicio";
 import { obtenerServicio, obtenerServicios, obtenerSitio, obtenerTextos } from "@/lib/datos";
 import { enlaceWhatsapp } from "@/lib/formato";
 
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/tratamientos/[slu
 /** Ficha del tratamiento: plantilla "ficha de producto" (imagen sticky + información). */
 export default async function FichaTratamiento({ params }: PageProps<"/tratamientos/[slug]">) {
   const { slug } = await params;
-  const [s, { sitio }, t] = await Promise.all([obtenerServicio(slug), obtenerSitio(), obtenerTextos()]);
+  const [s, { sitio }, t, { servicios }] = await Promise.all([obtenerServicio(slug), obtenerSitio(), obtenerTextos(), obtenerServicios()]);
   if (!s) notFound();
+  // «Destacado» solo distingue si lo lleva un único tratamiento.
+  const mostrarDestacado = s.destacado && servicios.filter((x) => x.destacado).length === 1;
   const wa = enlaceWhatsapp({ ...sitio, mensaje_whatsapp: `Hola, quisiera información sobre ${s.nombre}.` });
   const filas = [
     s.objetivo && { etiqueta: t["det.objetivo"], valor: s.objetivo },
@@ -37,13 +40,12 @@ export default async function FichaTratamiento({ params }: PageProps<"/tratamien
     <section className="pdp" aria-labelledby="pdp-title">
       <div className="pdp__media">
         {s.imagen_url
-          // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={s.imagen_url} alt={s.nombre} />
-          : <span className="card__mono" aria-hidden="true">{s.nombre.charAt(0)}</span>}
+          ? <Foto src={s.imagen_url} alt={s.nombre} fill loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 50vw" />
+          : <SinImagen nombre={s.nombre} logo={sitio.logotipo_url} />}
       </div>
       <div className="pdp__info">
         <nav aria-label="Ruta" className="pdp__crumbs"><NavLink href="/#servicios">{t["det.ruta"]}</NavLink></nav>
-        <h1 id="pdp-title" className="t-display">{s.nombre} {s.destacado && <Tag>{t["tarjeta.destacado"]}</Tag>}</h1>
+        <h1 id="pdp-title" className="t-display">{s.nombre} {mostrarDestacado && <Tag>{t["tarjeta.destacado"]}</Tag>}</h1>
         {s.descripcion && <p className="t-body-l soft">{s.descripcion}</p>}
         <SpecTable filas={filas} />
         <p className="t-body-s soft">{t["det.nota"]}</p>

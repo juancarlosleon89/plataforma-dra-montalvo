@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -89,4 +90,16 @@ export function IconoWhatsapp({ size = 22 }: { size?: number }) {
 export function Logo({ src, className = "" }: { src: string | null | undefined; className?: string }) {
   if (!src) return null;
   return <span className={`logo ${className}`} aria-hidden="true" style={{ "--logo": `url("${src.replace(/"/g, "%22")}")` } as React.CSSProperties} />;
+}
+
+/**
+ * Fotografía optimizada (next/image: WebP/AVIF, tamaño justo para cada pantalla, caché larga).
+ * Solo se optimizan las imágenes propias (/public) o del almacenamiento de Supabase; cualquier
+ * otra dirección se muestra tal cual, para que una URL externa pegada en el panel no rompa la página.
+ */
+const hostSupabase = (() => { try { return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname; } catch { return ""; } })();
+const optimizable = (src: string) => src.startsWith("/") || (!!hostSupabase && src.startsWith(`https://${hostSupabase}/storage/v1/object/public/`));
+
+export function Foto({ src, alt, ...rest }: ComponentProps<typeof Image> & { src: string }) {
+  return <Image src={src} alt={alt} unoptimized={!optimizable(src)} {...rest} />;
 }

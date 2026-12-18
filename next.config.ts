@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     remotePatterns: [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }],
+    qualities: [75],
+    formats: ["image/avif", "image/webp"],
+    // Las imágenes subidas desde el panel llevan un nombre único (marca de tiempo), así que se pueden
+    // guardar en caché un mes sin riesgo de mostrar una versión vieja.
+    minimumCacheTTL: 2678400,
   },
   async redirects() {
     // La página con el listado de tratamientos se retiró: los tratamientos se muestran en el inicio.

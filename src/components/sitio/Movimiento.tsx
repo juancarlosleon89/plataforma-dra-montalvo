@@ -7,19 +7,20 @@ import { useEffect } from "react";
  *  - Aparición (desvanecido + subida) de títulos, textos, tarjetas, fotos y filas,
  *    escalonada dentro de cada grupo.
  *  - Zoom suave de las imágenes al entrar en pantalla.
- *  - Paralaje ligero de la foto de portada.
+ *  La foto de portada NO se anima: es la imagen principal (LCP) y debe verse completa
+ *  y al instante; animarla retrasaba su aparición y recortaba los bordes del afiche.
  * Solo se activa con JavaScript (sin JS todo se ve normal) y se desactiva por
  * completo si el usuario pidió reducir el movimiento.
  */
 const OBJETIVOS = [
   "main section > .t-label", "main section > h1", "main section > h2", "main section > p",
-  ".section__head", ".narrow > *", ".hero__intro > *", ".hero__action > *",
+  ".section__head", ".narrow > *", ".intro > *",
   ".statement p", ".doctor__media", ".doctor__info > *",
-  ".cards > *", ".cases > *", ".gallery > *", ".insta-car", ".insta__cta", ".feature__media", ".feature > div > *",
+  ".cards > *", ".cases > *", ".gallery > *", ".insta-car", ".feature__media", ".feature > div > *",
   ".faq__item", ".location > *", ".spec-table__row", ".specs__item",
   ".booking-page__head > *", ".footer__top > *", ".footer__links > *",
 ].join(",");
-const GRUPOS = ".cards, .cases, .gallery, .hero__copy, .doctor__info, .narrow, .faq, .location, .spec-table, .footer";
+const GRUPOS = ".cards, .cases, .gallery, .intro, .doctor__info, .narrow, .faq, .location, .spec-table, .footer";
 
 export function Movimiento() {
   const ruta = usePathname();
@@ -49,24 +50,7 @@ export function Movimiento() {
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     elementos.forEach((el) => io.observe(el));
 
-    // Paralaje de la portada.
-    const foto = document.querySelector<HTMLElement>(".hero__figure img");
-    let marco = 0;
-    const alDesplazar = () => {
-      if (!foto || marco) return;
-      marco = requestAnimationFrame(() => {
-        marco = 0;
-        const y = Math.min(window.scrollY, window.innerHeight);
-        foto.style.transform = `translate3d(0, ${y * 0.18}px, 0) scale(${1.04 + y * 0.00006})`;
-      });
-    };
-    if (foto) { foto.classList.add("hero-in"); window.addEventListener("scroll", alDesplazar, { passive: true }); alDesplazar(); }
-
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", alDesplazar);
-      if (marco) cancelAnimationFrame(marco);
-    };
+    return () => io.disconnect();
   }, [ruta]);
 
   return null;

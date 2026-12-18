@@ -28,7 +28,8 @@ async function reservarPorInterfaz(page: Page, diaDisponible = 0) {
 test("1. Portada: secciones principales y botón de agendar", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Monserrath");
-  for (const s of ["Un consultorio dedicado", "Tratamientos", "Resultados", "El consultorio", "Preguntas frecuentes", "Cómo llegar"]) {
+  // «Resultados» y «Experiencias» solo aparecen cuando hay casos u opiniones publicados.
+  for (const s of ["Un consultorio dedicado", "Tratamientos", "Preguntas frecuentes", "Cómo llegar"]) {
     await expect(page.getByRole("heading", { name: new RegExp(s) }).first()).toBeVisible();
   }
   await expect(page.getByRole("link", { name: /Agendar cita/ }).first()).toBeVisible();

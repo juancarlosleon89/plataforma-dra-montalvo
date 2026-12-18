@@ -11,7 +11,12 @@ export const metadata: Metadata = {
   },
   description:
     "Consultorio de la Dra. Monserrath Montalvo, especialista en rehabilitación oral en Ambato: prótesis dentales, diseño de sonrisa y estética dental. Agende su cita en línea.",
-  openGraph: { type: "website", locale: "es_EC", siteName: "Dra. Monserrath Montalvo", images: ["/img/doctora-bata.webp"] },
+  // Imagen para compartir en WhatsApp, Facebook, etc.: 1200×630 (el tamaño que esas apps esperan).
+  openGraph: {
+    type: "website", locale: "es_EC", siteName: "Dra. Monserrath Montalvo",
+    images: [{ url: "/img/og.jpg", width: 1200, height: 630, alt: "Dra. Monserrath Montalvo · Prótesis y Rehabilitación Oral en Ambato" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/img/og.jpg"] },
   robots: { index: true, follow: true },
 };
 

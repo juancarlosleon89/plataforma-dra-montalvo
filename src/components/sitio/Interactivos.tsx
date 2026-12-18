@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTextos } from "@/components/sitio/TextosContexto";
 import { lineas } from "@/lib/textos";
+import { Foto } from "@/components/ui";
 
 /** Manifiesto: cada palabra pasa de opacidad .15 a 1 según el avance del scroll. */
 export function RevelarPalabras({ texto }: { texto: string }) {
@@ -19,7 +20,8 @@ export function RevelarPalabras({ texto }: { texto: string }) {
     return () => removeEventListener("scroll", onScroll);
   }, [palabras.length]);
   return (
-    <p ref={ref} className="t-statement" aria-label={texto}>
+    <p ref={ref} className="t-statement">
+      <span className="sr-only">{texto}</span>
       {palabras.map((w, i) => <span key={i} aria-hidden="true" className={`w ${i < n ? "on" : ""}`}>{w} </span>)}
     </p>
   );
@@ -59,12 +61,12 @@ function Visor({ src, alt, cerrar }: { src: string; alt: string; cerrar: () => v
 export function Galeria({ items }: { items: { id: string; imagen_url: string; titulo: string; descripcion: string | null }[] }) {
   const [activo, setActivo] = useState<null | { src: string; alt: string }>(null);
   return (
-    <div className="gallery">
-      {items.map((g) => (
+    <div className={`gallery gallery--n${Math.min(items.length, 4)}`}>
+      {items.map((g, i) => (
         <figure className="gallery__item" key={g.id}>
           <button className="gallery__btn" onClick={() => setActivo({ src: g.imagen_url, alt: g.descripcion ?? g.titulo })} aria-label={`Ampliar: ${g.titulo}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={g.imagen_url} alt={g.descripcion ?? g.titulo} loading="lazy" />
+            <Foto src={g.imagen_url} alt={g.descripcion ?? g.titulo} width={1600} height={1067}
+              sizes={items.length === 1 ? "100vw" : i === 0 ? "(max-width: 767px) 100vw, 50vw" : "(max-width: 767px) 50vw, 25vw"} />
           </button>
           <figcaption className="t-label">{g.titulo}</figcaption>
         </figure>

@@ -2,22 +2,22 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Logo, NavLink } from "@/components/ui";
+import { Foto, Logo, NavLink } from "@/components/ui";
 import { useTextos } from "@/components/sitio/TextosContexto";
 
+// Tratamientos y Consultorio no se repiten aquí: ya están en las dos tarjetas con foto del menú.
+// «Agendar» tampoco: el botón está siempre visible en la cabecera.
 const SECCIONES = [
   { href: "/#nosotros", clave: "menu.nosotros" },
   { href: "/#doctora", clave: "menu.doctora" },
-  { href: "/#servicios", clave: "menu.tratamientos" },
   { href: "/#resultados", clave: "menu.resultados" },
-  { href: "/#instalaciones", clave: "menu.instalaciones" },
   { href: "/#preguntas", clave: "menu.preguntas" },
   { href: "/#contacto", clave: "menu.contacto" },
-  { href: "/agendar", clave: "menu.agendar" },
 ] as const;
 
 /** Cabecera fija: transparente, fondo papel al subir, se oculta al bajar. Mega-menú con velo. */
-export function Cabecera({ nombre, logo }: { nombre: string; logo?: string | null }) {
+/** `ocultar`: secciones del inicio que hoy no se muestran (p. ej. Resultados sin casos publicados). */
+export function Cabecera({ nombre, logo, ocultar = [] }: { nombre: string; logo?: string | null; ocultar?: string[] }) {
   const [menu, setMenu] = useState<string | null>(null); // ruta en la que se abrió el menú
   const [estado, setEstado] = useState({ conFondo: false, oculta: false });
   const ultimoY = useRef(0);
@@ -49,9 +49,9 @@ export function Cabecera({ nombre, logo }: { nombre: string; logo?: string | nul
     <>
       <header className={`header ${estado.conFondo || ruta !== "/" ? "is-scrolled" : ""} ${estado.oculta && !abierto ? "is-hidden" : ""}`}>
         <div className="header__left">
-          <button className="menu-btn t-button" aria-expanded={abierto} aria-controls="megamenu" onClick={() => setAbierto(!abierto)}>
+          <button className="menu-btn t-button" aria-label={abierto ? t["cab.cerrar"] : t["cab.menu"]} aria-expanded={abierto} aria-controls="megamenu" onClick={() => setAbierto(!abierto)}>
             <span className="menu-btn__dots" aria-hidden="true"><i /><i /><i /><i /></span>
-            <span>{abierto ? t["cab.cerrar"] : t["cab.menu"]}</span>
+            <span className="menu-btn__texto" aria-hidden="true">{abierto ? t["cab.cerrar"] : t["cab.menu"]}</span>
           </button>
         </div>
         <Link className="wordmark" href="/" aria-label={`${nombre}, inicio`}>
@@ -68,14 +68,12 @@ export function Cabecera({ nombre, logo }: { nombre: string; logo?: string | nul
           <div className="megamenu__panel">
             <div className="megamenu__cards">
               <Link className="megamenu__card" href="/#servicios"><span className="t-label">{t["menu.tarjeta1"]}</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t["menu.tarjeta1_img"]} alt="" width={432} height={220} /></Link>
+                <Foto src={t["menu.tarjeta1_img"]} alt="" width={640} height={480} sizes="(max-width: 767px) 50vw, 25vw" /></Link>
               <Link className="megamenu__card" href="/#instalaciones"><span className="t-label">{t["menu.tarjeta2"]}</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t["menu.tarjeta2_img"]} alt="" width={512} height={380} /></Link>
+                <Foto src={t["menu.tarjeta2_img"]} alt="" width={640} height={480} sizes="(max-width: 767px) 50vw, 25vw" /></Link>
             </div>
             <nav className="megamenu__links" aria-label="Secciones">
-              {SECCIONES.map((s) => (
+              {SECCIONES.filter((s) => !ocultar.includes(s.href)).map((s) => (
                 <span key={s.href} onClick={() => setAbierto(false)}><NavLink href={s.href}>{t[s.clave]}</NavLink></span>
               ))}
             </nav>

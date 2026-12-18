@@ -40,3 +40,17 @@ export function enlaceWhatsapp(c: { whatsapp_numero?: string | null; whatsapp_ur
 }
 
 export const urlImagen = (u: string | null | undefined) => u || null;
+
+/**
+ * Teléfono de Ecuador para enlaces y lectura: "0995907356" →
+ * { href: "tel:+593995907356", mostrar: "099 590 7356", intl: "+593995907356" }.
+ * El prefijo internacional hace que el enlace funcione también desde teléfonos extranjeros.
+ */
+export function telefonoEC(t: string) {
+  const d = t.replace(/\D/g, "");
+  const intl = d.startsWith("593") ? d : d.startsWith("0") ? `593${d.slice(1)}` : d;
+  const local = intl.startsWith("593") ? `0${intl.slice(3)}` : d;
+  const mostrar = /^09\d{8}$/.test(local) ? `${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`
+    : /^0[2-7]\d{7}$/.test(local) ? `(${local.slice(0, 2)}) ${local.slice(2, 5)} ${local.slice(5)}` : t;
+  return { href: `tel:+${intl}`, mostrar, intl: `+${intl}` };
+}
