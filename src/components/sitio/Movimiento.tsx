@@ -7,13 +7,13 @@ import { useEffect } from "react";
  *  - Aparición (desvanecido + subida) de títulos, textos, tarjetas, fotos y filas,
  *    escalonada dentro de cada grupo.
  *  - Zoom suave de las imágenes al entrar en pantalla.
- *  - La foto de portada pasa de un leve acercamiento a su tamaño al desplazarse.
+ *  - Paralaje ligero de la foto de portada.
  * Solo se activa con JavaScript (sin JS todo se ve normal) y se desactiva por
  * completo si el usuario pidió reducir el movimiento.
  */
 const OBJETIVOS = [
   "main section > .t-label", "main section > h1", "main section > h2", "main section > p",
-  ".section__head", ".narrow > *", ".hero__copy > *",
+  ".section__head", ".narrow > *", ".hero__intro > *", ".hero__action > *",
   ".statement p", ".doctor__media", ".doctor__info > *",
   ".cards > *", ".cases > *", ".gallery > *", ".insta-car", ".insta__cta", ".feature__media", ".feature > div > *",
   ".faq__item", ".location > *", ".spec-table__row", ".specs__item",
@@ -57,7 +57,7 @@ export function Movimiento() {
       marco = requestAnimationFrame(() => {
         marco = 0;
         const y = Math.min(window.scrollY, window.innerHeight);
-        foto.style.transform = `scale(${(1.08 - (y / window.innerHeight) * 0.08).toFixed(4)})`; // se «asienta» al bajar
+        foto.style.transform = `translate3d(0, ${y * 0.18}px, 0) scale(${1.04 + y * 0.00006})`;
       });
     };
     if (foto) { foto.classList.add("hero-in"); window.addEventListener("scroll", alDesplazar, { passive: true }); alDesplazar(); }
